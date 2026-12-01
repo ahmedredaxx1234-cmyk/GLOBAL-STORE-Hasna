@@ -1,0 +1,149 @@
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@200;300;400;500;600;700;800;900&family=Cormorant+Garamond:wght@300;400;500;600;700&family=Marcellus&family=Tajawal:wght@300;400;500;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body {
+  overscroll-behavior: none;
+}
+
+:root {
+  --color-bg: 38 58 43;          /* Dark Olive Green #263A2B */
+  --color-primary: 212 175 55;   /* Royal Gold #D4AF37 */
+  --color-secondary: 139 21 37;  /* Ruby Red #8B1525 */
+  --sat: env(safe-area-inset-top, 0px);
+  --sab: env(safe-area-inset-bottom, 0px);
+  --sal: env(safe-area-inset-left, 0px);
+  --sar: env(safe-area-inset-right, 0px);
+
+  --olive-950: #1a2a1e;   /* deepest olive shade (derived) */
+  --olive-900: #263a2b;   /* Dark Olive Green */
+  --olive-800: #31483a;   /* derived */
+  --olive-700: #3a5443;   /* derived */
+  --gold: #d4af37;        /* Royal Gold */
+  --gold-soft: #e9d08a;   /* derived */
+  --ruby: #8b1525;        /* Ruby Red */
+  --cream: #f4ebdd;       /* Champagne Cream */
+  --cream-2: #fff9f0;     /* Ivory White */
+}
+
+::-webkit-scrollbar { display: none; }
+html { scrollbar-width: none; }
+
+body {
+  background-color: rgb(var(--color-bg));
+  color: #263a2b;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Latin glyphs keep the display face; Arabic glyphs fall through to Amiri / Cairo */
+.font-display { font-family: 'Marcellus', 'Amiri', 'Cairo', serif; }
+.font-serif-lux { font-family: 'Cormorant Garamond', 'Amiri', 'Cairo', serif; }
+.font-ar { font-family: 'Tajawal', 'Cairo', 'Segoe UI', sans-serif; }
+.font-num { font-family: 'Cairo', 'Tajawal', sans-serif; font-variant-numeric: tabular-nums; }
+
+/* ── Arabic typography ─────────────────────────────────────────────
+   Arabic is a joined script: any letter-spacing pulls the letters apart
+   and looks broken. Kill tracking on every text node in RTL, and keep it
+   only on the elements explicitly marked as Latin wordmarks. */
+html[dir='rtl'] :where(h1, h2, h3, h4, h5, h6, p, span, div, a, button, li, label, dt, dd, td, th, input, textarea, select, summary) {
+  letter-spacing: normal;
+}
+html[dir='rtl'] .track-latin { letter-spacing: 0.22em; }
+html[dir='rtl'] h1:not(.track-latin),
+html[dir='rtl'] h2:not(.track-latin),
+html[dir='rtl'] h3:not(.track-latin),
+html[dir='rtl'] h4:not(.track-latin) {
+  line-height: 1.45;
+}
+html[dir='rtl'] body {
+  line-height: 1.75;
+}
+html[dir='rtl'] .font-display:not(.track-latin) {
+  font-weight: 700;
+}
+html[dir='rtl'] input, html[dir='rtl'] textarea, html[dir='rtl'] select, html[dir='rtl'] button {
+  font-family: 'Tajawal', 'Cairo', 'Segoe UI', sans-serif;
+}
+
+body {
+  text-rendering: optimizeLegibility;
+}
+
+.gold-text {
+  background: linear-gradient(100deg, #8f7220 0%, #d8b94e 30%, #f3e4ae 50%, #d8b94e 70%, #8f7220 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+.gold-rule {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.78), transparent);
+}
+
+.gold-frame {
+  background:
+    linear-gradient(#263a2b, #263a2b) padding-box,
+    linear-gradient(135deg, rgba(233, 208, 138, 0.85), rgba(212, 175, 55, 0.18) 45%, rgba(233, 208, 138, 0.8)) border-box;
+  border: 1px solid transparent;
+}
+
+.olive-grain {
+  background-color: #263a2b;
+  background-image:
+    radial-gradient(circle at 15% 10%, rgba(212, 175, 55, 0.18), transparent 45%),
+    radial-gradient(circle at 85% 0%, rgba(139, 21, 37, 0.22), transparent 40%),
+    radial-gradient(circle at 50% 120%, rgba(212, 175, 55, 0.1), transparent 55%);
+}
+
+.cream-paper {
+  background-color: var(--cream);
+  background-image:
+    radial-gradient(circle at 12% 6%, rgba(212, 175, 55, 0.12), transparent 42%),
+    radial-gradient(circle at 92% 4%, rgba(139, 21, 37, 0.06), transparent 38%);
+}
+
+@keyframes riseIn {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.rise { animation: riseIn 0.75s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+
+@keyframes shimmerSweep {
+  0% { transform: translateX(-130%); }
+  100% { transform: translateX(230%); }
+}
+.shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 246, 214, 0.45) 50%, transparent 65%);
+  animation: shimmerSweep 4.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes softPulse {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+.soft-pulse { animation: softPulse 2.4s ease-in-out infinite; }
+
+.scroll-x {
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x proximity;
+}
+.scroll-x::-webkit-scrollbar { display: none; }
+
+.snap-card { scroll-snap-align: start; }
+
+.text-shadow-lux { text-shadow: 0 2px 18px rgba(0, 0, 0, 0.45); }
+
+.hover-lift { transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.35s ease, border-color 0.35s ease; }
+.hover-lift:hover { transform: translateY(-4px); box-shadow: 0 22px 44px -24px rgba(38, 58, 43, 0.55); }
+
+.tabular { font-variant-numeric: tabular-nums; }
